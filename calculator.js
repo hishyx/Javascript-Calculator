@@ -38,6 +38,7 @@ let button_clear=document.getElementById("clear-button")
 let button_dot=document.getElementById("dot-button")
 let button_root=document.getElementById("root-button")
 let button_exit=document.getElementById("exit-button")
+let button_percentage=document.getElementById("percentage-button")
 
 //Button calling
 
@@ -54,7 +55,7 @@ button_zero.addEventListener('click',()=>addToBox("0"))
 button_dot.addEventListener('click',()=>addToBox("."))
 
 
-//Operators calling
+//Operators calling screen button
 
 operator=button_add.addEventListener('click',()=>{
 
@@ -87,6 +88,14 @@ button_divide.addEventListener('click',()=>{
    
 })
 
+button_percentage.addEventListener('click',()=>{
+
+    Calculations()
+    inputBox.value=""
+    operator="%"
+})
+
+
 button_equals.addEventListener('click',()=>{
     
 
@@ -96,6 +105,7 @@ button_equals.addEventListener('click',()=>{
     operator="=";
     
 })
+
 
 button_root.addEventListener('click',()=>{
     
@@ -112,6 +122,10 @@ button_root.addEventListener('click',()=>{
     operator="RooT";
 
 })
+
+
+
+
 
 //Backspace Button
 
@@ -167,6 +181,10 @@ function Calculations(){
 
         result*=Number(inputBox.value);
     }
+    else if(operator=="%"){
+
+        result=Number(inputBox.value)/100*result
+    }
 }
 
 //Clear button
@@ -195,7 +213,96 @@ function squareRoot(num){
     return "No perfect root found press clear (C) to continue"
 }
 
-//Clear all ( Eg : Clear button)
+//Key press events Operators
+
+document.addEventListener('keydown',(event)=>{
+
+    if(event.key=="+")
+    {
+    Calculations()
+    inputBox.value=""
+    operator="+";
+    }
+    else if(event.key=="-"){
+
+    Calculations()
+    inputBox.value=""
+    operator="-";
+    }
+    else if(event.key=="x"){
+
+    Calculations()
+    inputBox.value=""
+    operator="x";
+    }
+    else if(event.key=="/"){
+
+    Calculations()
+    inputBox.value=""
+    operator="/";
+    }
+    else if(event.key=="=" || event.key == "Enter"){
+
+    Calculations()
+    inputBox.value=result
+    operator="=";
+    }
+    else if(event.key=="%"){
+
+    Calculations()
+    inputBox.value=""
+    operator="%";
+    }
+ 
+})
+
+
+//Key press events numbers
+
+document.addEventListener('keydown',(event)=>{
+
+    if(event.key=="1"){
+        addToBox("1")
+    }
+    else if(event.key=="2"){
+        addToBox("2")
+    }
+        else if(event.key=="3"){
+        addToBox("3")
+    }
+        else if(event.key=="4"){
+        addToBox("4")
+    }
+        else if(event.key=="5"){
+        addToBox("5")
+    }
+        else if(event.key=="6"){
+        addToBox("6")
+    }
+        else if(event.key=="7"){
+        addToBox("7")
+    }
+        else if(event.key=="8"){
+        addToBox("8")
+    }
+        else if(event.key=="9"){
+        addToBox("9")
+    }
+        else if(event.key=="0"){
+        addToBox("0")
+    }
+           else if(event.key=="."){
+        addToBox(".")
+    }
+    
+
+})
+
+
+//Percentage Calculation
+
+// function percentageCalculation(num){
 
 
 
+// }
